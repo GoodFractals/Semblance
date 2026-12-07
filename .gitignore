@@ -1,0 +1,39 @@
+# Secrets and local configuration — NEVER commit real credentials.
+.env
+.env.*
+!.env.example
+*.env
+secrets/
+.secrets/
+credentials/
+config/local/
+config/*.local.*
+*.key
+*.pem
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+*.kdbx
+
+# Real data and state — keep out of the public repo.
+data/
+state/
+cache/
+*.sqlite
+*.db
+*.dump
+
+# Logs can leak hostnames, paths, and tokens.
+logs/
+*.log
+
+# Runtime artifacts.
+*.pid
+*.sock
+
+# OS and editor noise.
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
