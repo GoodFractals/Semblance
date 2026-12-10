@@ -1,6 +1,6 @@
 # Semblance: An Agentic Home Server/NAS [Design Phase]
 
-Have you ever wanted a home server that works on your firmware *with* you? Semblance is a self-hosted 3-2-1 server and NAS with an agentic layer on top: you, your assistant, your workstation, an always-on worker, and your NAS — orchestrating the same ticket → validate → regression → CMake/Ninja loop you already use.
+A modern home server/NAS in 2026 is one that will help work on your firmware *with* you. Semblance is a self-hosted 3-2-1 server and NAS with an agentic layer on top: you, your assistant, your workstation, an always-on worker, and your NAS — orchestrating the same ticket → validate → regression → CMake/Ninja loop you already use.
 
 Semblance is a sound home server and NAS first. The agent is layered on a working Foundation; it does not replace it. There is one operator, no multi-tenancy, and no unrestricted shell.
 
