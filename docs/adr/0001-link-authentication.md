@@ -1,0 +1,3 @@
+# Scoped per-machine credentials for Links
+
+Semblance authenticates each Link with a distinct credential per machine, restricted to the commands that machine's Jobs may run. Human-present Links use touch-required FIDO2/ssh-sk keys on a YubiKey; unattended Worker Jobs use a separate scoped, non-touch key held in private local config outside this public repo. We rejected shared tokens and unrestricted shell access because one compromise would expose the whole Home System. Splitting the credentials means a stolen Workstation cannot dispatch a human-present Job without the physical key, and each credential can be revoked independently.
