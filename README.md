@@ -49,7 +49,7 @@ The Agent runs on the Workstation and dispatches Jobs over authenticated, scoped
 
 ## Current State
 
-Documentation only — no engine, code, or tests yet. Build order follows the Roadmap: Foundation, then Links, then the Agentic Layer, then verification.
+Only the Workstation is available today; the Worker, Storage Target and target boards are designed but not provisioned. Local tooling covers claims, sanitization, serial logs and provenance, with a passing test suite, but there is no engine or agent runtime yet. Build order follows the Roadmap.
 
 ## Roadmap
 
@@ -95,5 +95,7 @@ Documentation only — no engine, code, or tests yet. Build order follows the Ro
 - `docs/adr/0001-link-authentication.md` — split credentials for Links.
 - `docs/adr/0002-public-repo-is-a-teaching-artifact.md` — the public/private boundary.
 - `docs/SECURITY.md` — what may be committed, and rotate-then-purge recovery.
+- `tickets.md`: local index of the 17 candidate issues.
+- `tools/README.md`: usage for the local verification tools.
 
 **Scope note:** Semblance is a Reference Build, not an operational record. Real hostnames, IPs, credentials, mount paths, Ticket IDs, Evidence, Digests, and logs never enter this repo or the accompanying post. The agent automates an existing firmware loop; it does not own code authorship, and nothing destructive happens without approval.
