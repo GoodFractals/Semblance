@@ -32,6 +32,10 @@ logs/
 *.pid
 *.sock
 
+# Python bytecode.
+__pycache__/
+*.py[cod]
+
 # OS and editor noise.
 .DS_Store
 Thumbs.db
