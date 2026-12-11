@@ -53,4 +53,17 @@ py -3 tools/log_chain.py head --log serial.jsonl
 `verify` exits 1 and names the first broken sequence if a historical entry was
 modified. `head` prints the hash to attach to a Ticket's Evidence bundle.
 
+## `provenance.py`
+
+Records and verifies a pinned build-input bundle (ticket #9):
+
+```sh
+py -3 tools/provenance.py create --root . --bundle provenance.json --input CMakeLists.txt --input src --log-head <head>
+py -3 tools/provenance.py verify --bundle provenance.json --root .
+```
+
+The bundle captures the commit, detected toolchain versions, hashes of pinned
+inputs, and the log-chain head. Cross-machine comparison is ticket #4 and waits
+for the Worker.
+
 Run all tests with `py -3 -m unittest discover -s tests -v`.

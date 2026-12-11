@@ -41,6 +41,10 @@ Every Ticket carries its own Evidence — build ID, logs, regression results —
 
 See `adr/0002-public-repo-is-a-teaching-artifact.md`. The Reference Build — code, docs, and synthetic examples — is what goes to GitHub and the LinkedIn post. No real hostnames, IPs, credentials, mount paths, Ticket IDs, Evidence, Digests, or logs ever leave private storage.
 
+## Current state
+
+Only the Workstation (main PC) is available. The Worker, Storage Target and target boards are designed but not provisioned, so their tickets carry the `blocked-hardware` label. Software-only tooling is being built locally: the claims gate, Reference Build sanitizer, hash-chained log, and provenance bundle. Cross-machine attestation and HIL work wait for the hardware.
+
 ## Deliberately deferred
 
 - Cloud object-store provider and cost decision.
