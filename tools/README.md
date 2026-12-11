@@ -38,5 +38,19 @@ Ledger format:
 }
 ```
 
-Exit 1 means at least one claim is unsupported. Run the tests with
-`py -3 -m unittest discover -s tests -v`.
+Exit 1 means at least one claim is unsupported.
+
+## `log_chain.py`
+
+Append-only, hash-chained serial log for Worker Evidence (ticket #3):
+
+```sh
+py -3 tools/log_chain.py append --log serial.jsonl --data "link up"
+py -3 tools/log_chain.py verify --log serial.jsonl
+py -3 tools/log_chain.py head --log serial.jsonl
+```
+
+`verify` exits 1 and names the first broken sequence if a historical entry was
+modified. `head` prints the hash to attach to a Ticket's Evidence bundle.
+
+Run all tests with `py -3 -m unittest discover -s tests -v`.
