@@ -18,3 +18,6 @@ Feature candidates for the Semblance Agentic Layer. GitHub issues are the source
 | 12 | Target health check before HIL runs | [#12](https://github.com/GoodFractals/Semblance/issues/12) |
 | 13 | Scheduled cold-boot rebuild from pinned inputs | [#13](https://github.com/GoodFractals/Semblance/issues/13) |
 | 14 | Digest proposes tomorrow's experiments | [#14](https://github.com/GoodFractals/Semblance/issues/14) |
+| 15 | Storage Target watchdog for Worker health and self-notification | [#15](https://github.com/GoodFractals/Semblance/issues/15) |
+| 16 | Local RAG agent for firmware datasheet queries | [#16](https://github.com/GoodFractals/Semblance/issues/16) |
+| 17 | Ephemeral per-build container for deterministic toolchain | [#17](https://github.com/GoodFractals/Semblance/issues/17) |
