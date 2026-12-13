@@ -116,4 +116,38 @@ py -3 tools/test_vectors.py --failure failure.json --queue vectors.jsonl
 Every vector has `approval: pending` and `applied: false`; nothing is injected
 into firmware until a human adopts it.
 
+## `adversarial_review.py`
+
+Read-only second persona that finds claims without Evidence and probes absolute
+language for untested boundaries (ticket #10):
+
+```sh
+py -3 tools/adversarial_review.py --ledger claims.json --root . --tickets tickets.jsonl
+```
+
+It appends Ticket drafts and never edits the ledger or closes a Ticket.
+
+## `negative_results.py`
+
+Publishes failed experiments as hash-chained Evidence (ticket #11):
+
+```sh
+py -3 tools/negative_results.py --record failed.json --archive archive.jsonl --publish
+```
+
+Requires a result of failed/abandoned/unmet, a reason, matching Evidence, and an
+explicit publication acknowledgement. Private-looking IPs, user paths and
+`SEMBLANCE_*` names are rejected.
+
+## `publish_gate.py`
+
+The publish Job that the claims ledger blocks (ticket #1):
+
+```sh
+py -3 tools/publish_gate.py --ledger claims.json --root . --target README.md --decision decision.json
+```
+
+Exit 1 denies publication and records why. The Job writes only the decision
+Evidence, never the published text.
+
 Run all tests with `py -3 -m unittest discover -s tests -v`.
