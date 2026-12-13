@@ -81,4 +81,39 @@ the container is removed after the run, and `compare` exits 1 unless artifact
 hashes match, so determinism is measured, not claimed. Requires a running Docker
 daemon for real builds; tests use a runner shim instead.
 
+## `bisect_job.py`
+
+Binary-searches a synthetic pass/fail commit history and appends a propose-only
+Ticket with the first bad commit and reproducer (ticket #5):
+
+```sh
+py -3 tools/bisect_job.py --history history.json --ticket tickets.jsonl --id BISECT-001
+```
+
+It never applies, reverts, or pushes a fix, and refuses histories without a
+known-good baseline.
+
+## `digest.py`
+
+Daily Digest of completed, skipped and failed Jobs (tickets #6 and #14):
+
+```sh
+py -3 tools/digest.py --events events.jsonl --vectors vectors.jsonl --out digest.md --date 2026-12-12
+```
+
+Skipped Jobs appear with their reason, queued vectors are listed as pending
+approval, and the Digest ends with ranked experiment proposals. It only reads
+its inputs and never retries a Job.
+
+## `test_vectors.py`
+
+Queues proposed vectors from a measured boundary failure (ticket #8):
+
+```sh
+py -3 tools/test_vectors.py --failure failure.json --queue vectors.jsonl
+```
+
+Every vector has `approval: pending` and `applied: false`; nothing is injected
+into firmware until a human adopts it.
+
 Run all tests with `py -3 -m unittest discover -s tests -v`.
