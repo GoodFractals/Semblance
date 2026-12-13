@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Semblance Tickets</title>
+<style>
+body{font-family:Segoe UI,Arial,sans-serif;background:#f4f4f6;color:#1a1a1a;margin:0 auto;max-width:1000px;padding:24px}
+h1{margin-bottom:4px}
+p.lead{color:#555;margin-top:0}
+.summary{display:flex;gap:16px;margin:18px 0 24px}
+.summary div{background:#fff;border:1px solid #ddd;border-radius:8px;padding:12px 18px}
+.summary b{font-size:22px}
+.card{background:#fff;border:1px solid #ddd;border-left:5px solid #0b57d0;border-radius:8px;padding:16px 20px;margin-bottom:16px}
+.card.closed{border-left-color:#070}
+.head{display:flex;align-items:center;gap:10px}
+.number{color:#666;font-weight:600}
+.badge{font-size:11px;font-weight:700;padding:2px 8px;border-radius:10px;letter-spacing:.04em}
+.badge.open{background:#fff3cd;color:#7a5800}
+.badge.closed{background:#d8f5d8;color:#070}
+h2{font-size:17px;margin:8px 0 6px}
+.labels{margin-bottom:10px}
+.label{display:inline-block;font-size:11px;background:#eee;color:#444;border-radius:10px;padding:2px 8px;margin-right:6px}
+.body{white-space:pre-wrap;font-size:13px;line-height:1.55;color:#333;border-top:1px solid #eee;padding-top:10px}
+.meta{font-size:12px;color:#666}
+a{font-size:12px;color:#0b57d0}
+</style>
+</head>
+<body>
+<h1>Semblance Tickets</h1>
+<p class="lead">All 17 candidate tickets with their explanations and current status.</p>
+<div class="summary"><div><b>17</b><br>total</div><div><b>6</b><br>open</div><div><b>11</b><br>closed</div></div>
+<article class="card closed"><div class="head"><span class="number">#1</span><span class="badge closed">CLOSED</span></div><h2>Claims ledger that gates the README and LinkedIn post</h2><div class="labels"><span class="label">ready-for-agent</span></div><div class="body">Context: Phantom Link proved the value of a claims ledger tying every asserted capability to a ticket, a proof, and a boundary.
+
+Proposed: A Job checks each capability claim in the public README and walkthrough against hash-stamped Evidence. Untraceable claims block publishing.
+
+Why: Documentation becomes executable, not asserted. The Reference Build stays honest by construction.
+
+Guardrails: The Job reports and blocks; it never edits published text without approval.
+
+Acceptance: A deliberately unsupported claim is detected and blocks the publish Job.</div><p class="meta">Closed: 2026-12-13</p><a href="https://github.com/GoodFractals/Semblance/issues/1" target="_blank" rel="noopener">View on GitHub</a></article><article class="card closed"><div class="head"><span class="number">#2</span><span class="badge closed">CLOSED</span></div><h2>Synthetic-data sanitizer for the Reference Build</h2><div class="labels"><span class="label">ready-for-agent</span></div><div class="body">Context: ADR 0002 says only synthetic data may enter the public repo, but sanitization is currently manual.
+
+Proposed: A typed tool that derives the Reference Build from real config by substituting fake hostnames, IPs, mount paths, and Ticket IDs.
+
+Why: The public/private boundary becomes mechanical instead of a promise, so publishing a walkthrough cannot leak the real Home System.
+
+Guardrails: Sanitized output is written only to the public tree; the Job fails closed if any real identifier pattern survives.
+
+Acceptance: A fixture with real-looking identifiers produces a sanitized tree with zero matches against the private inventory.</div><p class="meta">Closed: 2026-12-11</p><a href="https://github.com/GoodFractals/Semblance/issues/2" target="_blank" rel="noopener">View on GitHub</a></article><article class="card closed"><div class="head"><span class="number">#3</span><span class="badge closed">CLOSED</span></div><h2>Hash-chained serial logs as Evidence</h2><div class="labels"><span class="label">ready-for-agent</span></div><div class="body">Context: Nightly Jobs on the Worker produce serial logs that currently prove little about integrity.
+
+Proposed: Worker logs are append-only and hash-chained, with the head hash attached to the Ticket&#x27;s Evidence bundle.
+
+Why: &quot;It passed on the Worker&quot; becomes verifiable rather than trusted.
+
+Guardrails: Read-only log pipeline; no rewriting of existing entries.
+
+Acceptance: A modified historical entry is detected by chain verification.</div><p class="meta">Closed: 2026-12-11</p><a href="https://github.com/GoodFractals/Semblance/issues/3" target="_blank" rel="noopener">View on GitHub</a></article><article class="card"><div class="head"><span class="number">#4</span><span class="badge open">OPEN</span></div><h2>Cross-machine deterministic build attestation</h2><div class="labels"><span class="label">blocked-hardware</span></div><div class="body">Context: The Agent&#x27;s Worker results are only as trustworthy as its environment.
+
+Proposed: Build the same pinned commit on the Workstation and the m4800, then compare artifact hashes and record both in Evidence.
+
+Why: A match lets unattended verification inherit the trust of the interactive build, establishing the Foundation for the whole loop.
+
+Guardrails: No changes to the existing CMake/Ninja toolchain; comparison is evidence-only.
+
+Acceptance: Matching hashes produce an attested Evidence bundle; a mismatch is reported as a Ticket, never silently accepted.</div><a href="https://github.com/GoodFractals/Semblance/issues/4" target="_blank" rel="noopener">View on GitHub</a></article><article class="card closed"><div class="head"><span class="number">#5</span><span class="badge closed">CLOSED</span></div><h2>Autonomous bisect Job with propose-only fixes</h2><div class="labels"><span class="label">ready-for-agent</span></div><div class="body">Context: Today a failed regression produces a symptom; discovering the cause still costs human time.
+
+Proposed: On failure, a Worker Job bisects history with typed tools and attaches the first bad commit plus a minimal reproducer to the Ticket.
+
+Why: You wake up to a cause, not just a failure. This is the highest daily payoff of the unattended loop.
+
+Guardrails: The Job never applies a fix, reverts, or force-pushes; it only attaches evidence and proposes next steps.
+
+Acceptance: An injected bad commit is identified by the bisect Job with a reproducer attached to the Ticket.</div><p class="meta">Closed: 2026-12-13</p><a href="https://github.com/GoodFractals/Semblance/issues/5" target="_blank" rel="noopener">View on GitHub</a></article><article class="card closed"><div class="head"><span class="number">#6</span><span class="badge closed">CLOSED</span></div><h2>Digest records non-actions and skipped Jobs</h2><div class="labels"><span class="label">ready-for-agent</span></div><div class="body">Context: A digest of what the Agent did cannot show what it deliberately did not do.
+
+Proposed: Each daily Digest includes skipped Jobs and the reason: target offline, approval pending, dependency blocked.
+
+Why: Auditing absence is how an autonomous loop becomes trustworthy, not just legible.
+
+Guardrails: Plain reporting only; no automatic retries triggered by the digest.
+
+Acceptance: A skipped HIL run appears in the Digest with its reason and does not silently disappear.</div><p class="meta">Closed: 2026-12-13</p><a href="https://github.com/GoodFractals/Semblance/issues/6" target="_blank" rel="noopener">View on GitHub</a></article><article class="card"><div class="head"><span class="number">#7</span><span class="badge open">OPEN</span></div><h2>Distributed dual-target timing harness</h2><div class="labels"><span class="label">ready-for-human</span><span class="label">blocked-hardware</span></div><div class="body">Context: Firmware timing claims have historically been measured on one bench at a time.
+
+Proposed: Workstation and Worker drive two target boards against a shared clock over a Link, measuring latency and jitter end-to-end.
+
+Why: Produces a distributed measurement that a single machine cannot provide, in the spirit of Phantom Link&#x27;s hardware acceptance work.
+
+Guardrails: Measurements only; no target firmware changes or OTP writes without approval.
+
+Acceptance: A paired run produces a timing report with both machines&#x27; contributions attributed.</div><a href="https://github.com/GoodFractals/Semblance/issues/7" target="_blank" rel="noopener">View on GitHub</a></article><article class="card closed"><div class="head"><span class="number">#8</span><span class="badge closed">CLOSED</span></div><h2>Failure-derived test vectors</h2><div class="labels"><span class="label">ready-for-agent</span></div><div class="body">Context: Phantom Link&#x27;s test suite grew from measured failures and honest worst-case reporting.
+
+Proposed: When a regression finds a new edge case, the Agent proposes vectors targeting that boundary and queues them for the next nightly run.
+
+Why: The suite learns from its own failures, compounding verification value over time.
+
+Guardrails: Proposed vectors are queued, not injected into running firmware; the human approves before adoption.
+
+Acceptance: A seeded boundary failure yields at least one proposed vector in the next Digest.</div><p class="meta">Closed: 2026-12-13</p><a href="https://github.com/GoodFractals/Semblance/issues/8" target="_blank" rel="noopener">View on GitHub</a></article><article class="card closed"><div class="head"><span class="number">#9</span><span class="badge closed">CLOSED</span></div><h2>Build provenance bundle per commit</h2><div class="labels"><span class="label">ready-for-agent</span></div><div class="body">Context: A result is hard to reproduce months later without knowing the world it ran in.
+
+Proposed: Each commit&#x27;s Evidence bundle records toolchain versions, SDK commit, pin-map hash, and the log-chain head.
+
+Why: Makes published claims reproducible rather than memorable.
+
+Guardrails: Bundle contents are Evidence only and stay out of the public repo unless synthesized.
+
+Acceptance: A provenance bundle is sufficient to reconstruct the pinned build inputs.</div><p class="meta">Closed: 2026-12-11</p><a href="https://github.com/GoodFractals/Semblance/issues/9" target="_blank" rel="noopener">View on GitHub</a></article><article class="card closed"><div class="head"><span class="number">#10</span><span class="badge closed">CLOSED</span></div><h2>Adversarial reviewer Job</h2><div class="labels"><span class="label">ready-for-agent</span></div><div class="body">Context: Self-reported evidence needs someone trying to break it.
+
+Proposed: A second Agent persona whose only mandate is to find claims without Evidence, probe untested boundaries, and file Tickets against the work.
+
+Why: Catches overclaims before publication, replacing reliance on an external reviewer.
+
+Guardrails: Read-only review; the reviewer cannot close Tickets or alter claims.
+
+Acceptance: A seeded unsupported claim is found and ticketed by the reviewer Job.</div><p class="meta">Closed: 2026-12-13</p><a href="https://github.com/GoodFractals/Semblance/issues/10" target="_blank" rel="noopener">View on GitHub</a></article><article class="card closed"><div class="head"><span class="number">#11</span><span class="badge closed">CLOSED</span></div><h2>Negative-results archive</h2><div class="labels"><span class="label">ready-for-agent</span></div><div class="body">Context: Public writeups drift toward highlight reels; Phantom Link deliberately reported worst results.
+
+Proposed: Publish failed approaches, abandoned experiments, and unmet targets as first-class Evidence.
+
+Why: Makes the Reference Build credible and teaches more than successes alone.
+
+Guardrails: Only synthetic or deliberately published detail; no real topology or credentials.
+
+Acceptance: A failed experiment is published with its evidence and its reason for abandonment.</div><p class="meta">Closed: 2026-12-13</p><a href="https://github.com/GoodFractals/Semblance/issues/11" target="_blank" rel="noopener">View on GitHub</a></article><article class="card"><div class="head"><span class="number">#12</span><span class="badge open">OPEN</span></div><h2>Target health check before HIL runs</h2><div class="labels"><span class="label">ready-for-human</span><span class="label">blocked-hardware</span></div><div class="body">Context: A green result from a disconnected or mis-flashed target is worse than no result.
+
+Proposed: Before any HIL Job, probe the target: correct board, correct firmware image, serial link alive.
+
+Why: Prevents false confidence in unattended verification.
+
+Guardrails: Read-only probe; no reflashing without approval.
+
+Acceptance: A deliberately disconnected target causes the HIL Job to abort with a health-check Ticket.</div><a href="https://github.com/GoodFractals/Semblance/issues/12" target="_blank" rel="noopener">View on GitHub</a></article><article class="card"><div class="head"><span class="number">#13</span><span class="badge open">OPEN</span></div><h2>Scheduled cold-boot rebuild from pinned inputs</h2><div class="labels"><span class="label">blocked-hardware</span></div><div class="body">Context: Long-lived build caches can hide dependencies on local state.
+
+Proposed: Periodically clear the Worker&#x27;s build cache and rebuild the last release entirely from pinned inputs.
+
+Why: Proves the shipped result does not depend on hidden machine state.
+
+Guardrails: Restricted to the Worker&#x27;s isolated build directory; never touches the Workstation&#x27;s working tree.
+
+Acceptance: A cold rebuild matches the archived artifact hash.</div><a href="https://github.com/GoodFractals/Semblance/issues/13" target="_blank" rel="noopener">View on GitHub</a></article><article class="card closed"><div class="head"><span class="number">#14</span><span class="badge closed">CLOSED</span></div><h2>Digest proposes tomorrow&#x27;s experiments</h2><div class="labels"><span class="label">ready-for-agent</span></div><div class="body">Context: A daily report is most useful when it moves the work forward.
+
+Proposed: End each Digest with generated next-step candidates ranked by what the day&#x27;s evidence left unresolved.
+
+Why: Turns evidence into a frontier instead of an archive, fitting the grilling-style iterative loop.
+
+Guardrails: Proposals only; the human chooses what becomes a Ticket or Job.
+
+Acceptance: After a seeded failure day, the Digest proposes at least one relevant next experiment.</div><p class="meta">Closed: 2026-12-13</p><a href="https://github.com/GoodFractals/Semblance/issues/14" target="_blank" rel="noopener">View on GitHub</a></article><article class="card"><div class="head"><span class="number">#15</span><span class="badge open">OPEN</span></div><h2>Storage Target watchdog for Worker health and self-notification</h2><div class="labels"><span class="label">ready-for-human</span><span class="label">blocked-hardware</span></div><div class="body">Context: Deepseek proposed a hardware watchdog â€” the Pi 400 Storage Target probes the m4800 Worker every 15 minutes and reacts when it disappears.
+
+Proposed: A Job on the Storage Target probes the Worker on a fixed interval. After consecutive missed probes it records Evidence, notifies you through a private Signal/Telegram channel, and proposes a graceful shutdown of nonessential jobs. Channel credentials live in private config, never in the public repo.
+
+Why: Detects power loss, kernel panic, or hardware failure while you are away, without pretending the system is self-healing.
+
+Guardrails: No claim of zero data loss â€” the watchdog reports observed state and evidence only. A single missed probe is not a failure. Actual shutdown or failover actions require your approval under the fixed-tool-surface rule in docs/SPEC.md. The default action is notify and record.
+
+Acceptance: A simulated Worker outage produces a timed Evidence bundle and a self-notification, with no destructive action taken without approval.
+
+Related: tickets #3 and #6.</div><a href="https://github.com/GoodFractals/Semblance/issues/15" target="_blank" rel="noopener">View on GitHub</a></article><article class="card"><div class="head"><span class="number">#16</span><span class="badge open">OPEN</span></div><h2>Local RAG agent for firmware datasheet queries</h2><div class="labels"><span class="label">blocked-hardware</span></div><div class="body">Context: Deepseek proposed a private vector store on the Worker holding the Pico 2 W datasheet, the SFO paper, and CYW43 documentation, so hardware questions can be answered without consuming cloud context.
+
+Proposed: Run ChromaDB or Qdrant on the Worker as a private service, index only documents you are permitted to keep locally, and expose a read-only query tool to the Agent through the typed tool surface.
+
+Why: Keeps hardware-reference lookup offline and private, and avoids burning cloud context on long datasheet questions.
+
+Guardrails: Credentials and indexed documents stay outside the public repo under ADR 0002. The query tool is read-only and cites its source passage. Public descriptions must stay inside the project&#x27;s documented scope â€” no steganography or packet-injection claims; the SFO work is an application-layer homage only.
+
+Acceptance: A query about a CYW43439 SPI constraint returns an answer with a cited source passage and no cloud call.</div><a href="https://github.com/GoodFractals/Semblance/issues/16" target="_blank" rel="noopener">View on GitHub</a></article><article class="card closed"><div class="head"><span class="number">#17</span><span class="badge closed">CLOSED</span></div><h2>Ephemeral per-build container for deterministic toolchain</h2><div class="labels"><span class="label">ready-for-agent</span></div><div class="body">Context: Deepseek proposed SRE-style cattle environments â€” a fresh container per build, destroyed afterward â€” to eliminate configuration drift.
+
+Proposed: Each build Job runs in a fresh container with pinned toolchain inputs, compiles, records artifact hashes and provenance, then destroys the container.
+
+Why: Removes hidden local state and makes cross-machine attestation meaningful.
+
+Guardrails: This overlaps ticket #13 (cold-boot rebuild) and #4 (attestation) â€” link them rather than duplicating work. Do not claim guaranteed determinism without hash comparison against the Workstation build. Containers never touch the Workstation&#x27;s working tree.
+
+Acceptance: Two consecutive ephemeral builds produce identical artifact hashes, and the container is removed after each run.
+
+Related: tickets #4 and #13.</div><p class="meta">Closed: 2026-12-13</p><a href="https://github.com/GoodFractals/Semblance/issues/17" target="_blank" rel="noopener">View on GitHub</a></article>
+</body>
+</html>
