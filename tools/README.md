@@ -1,7 +1,7 @@
 # Tools
 
-Small, dependency-free helpers for the Reference Build. Both are intended to be
-run as Jobs under the Agent's approval gate; neither edits published text.
+Small, dependency-free helpers for the Reference Build. These are intended to be
+run as Jobs under the Agent's approval gate; none edits published text.
 
 ## `sanitize_reference.py`
 
@@ -65,5 +65,20 @@ py -3 tools/provenance.py verify --bundle provenance.json --root .
 The bundle captures the commit, detected toolchain versions, hashes of pinned
 inputs, and the log-chain head. Cross-machine comparison is ticket #4 and waits
 for the Worker.
+
+## `build_container.py`
+
+Ephemeral per-build container for deterministic toolchain work (ticket #17):
+
+```sh
+py -3 tools/build_container.py build --source <dir> --image <img>@sha256:<digest> --out build.json
+py -3 tools/build_container.py compare --out build1.json --second build2.json
+```
+
+Inputs are copied into a fresh temporary directory and mounted there; the
+Workstation working tree is never mounted. The image must be pinned by digest,
+the container is removed after the run, and `compare` exits 1 unless artifact
+hashes match, so determinism is measured, not claimed. Requires a running Docker
+daemon for real builds; tests use a runner shim instead.
 
 Run all tests with `py -3 -m unittest discover -s tests -v`.
