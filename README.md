@@ -81,10 +81,16 @@ Only the Workstation is available today; the Worker, Storage Target and target b
 - [ ] On failure: one automatic re-run, then a Ticket with Evidence; propose fixes, never apply them autonomously.
 - [ ] Add soak, serial/HIL, and artifact-promotion Jobs once the first loop proves out.
 
+### Physical readiness — hardware that must be serviced before the loop is real
+
+- [ ] Disassemble the server rack to its lowest common denominator, clean it, then reassemble with the new hardware.
+- [ ] Deep-clean and service the Dell m4800 Worker.
+- [ ] Replace thermal paste on the OptiPlex Micro CPU.
+- [ ] Set up the Pi 400 with the appropriate Linux distro and storage.
+
 ### Remaining — deliberately deferred
 
 - [ ] Choose the offsite provider.
-- [ ] Replace the Workstation's thermal paste to restore overclocking.
 - [ ] Add a physical offsite disk in a safety-deposit box.
 - [ ] Publish the walkthrough and LinkedIn post from the Reference Build only.
 
