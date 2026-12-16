@@ -94,6 +94,15 @@ Only the Workstation is available today; the Worker, Storage Target and target b
 - [ ] Add a physical offsite disk in a safety-deposit box.
 - [ ] Publish the walkthrough and LinkedIn post from the Reference Build only.
 
+## Gallery
+
+### Before: m4800 opened for deep cleaning and service, board and memory slots exposed.
+<img width="3072" height="3072" alt="m4800 before restoration with the board opened" src="docs/evidence/field/m4800-before-board-open.jpg" />
+
+
+### Before: dried thermal paste on the m4800 CPU, ready for replacement.
+<img width="3072" height="3072" alt="m4800 CPU before thermal paste replacement" src="docs/evidence/field/m4800-before-cpu-thermal-paste.jpg" />
+
 ## References
 
 - `GLOSSARY.md` — project vocabulary and the terms to avoid.
